@@ -1,0 +1,40 @@
+{
+  "id": "lab_01_revision_of_javascript_reference_guide",
+  "number": 1,
+  "title": "Revision of JavaScript",
+  "summary": "This document explains the core concepts, syntax patterns, and real-world analogies needed to complete Lab 01.",
+  "objectives": [
+    "Display output across different browser targets (developer console, document body, and popup dialogs).",
+    "Attach JavaScript to an HTML page both internally and externally.",
+    "Store and organize data using variables, arrays, and objects."
+  ],
+  "concepts": [
+    {
+      "id": "concept-1",
+      "title": "Output Methods in JavaScript",
+      "description": "Different output methods serve different audiences—developers debugging behind the scenes vs. users viewing the page.",
+      "markdown": "console.log(), document.write(), and alert()"
+    }
+  ],
+  "steps": [
+    { "id": "lab_01_revision_of_javascript_reference_guide-step-0", "text": "Display \"Hello World\" using console.log(), document.write(), and alert()." },
+    { "id": "lab_01_revision_of_javascript_reference_guide-step-1", "text": "Demonstrate internal (document.write(\"Internal Script\")) and external JS (change font color)." }
+  ],
+  "snippets": [
+    {
+      "id": "block-1",
+      "language": "javascript",
+      "label": "1. Output Methods in JavaScript",
+      "code": "console.log(\"Debug message here\");\ndocument.write(\"<p>Text written to page</p>\");\nalert(\"Notification message\");"
+    }
+  ],
+  "commands": [],
+  "expectedOutput": [],
+  "troubleshooting": [],
+  "sections": [
+    { "title": "Learning Objectives", "markdown": "## 🎯 Learning Objectives\n..." },
+    { "title": "Concept Breakdown & Syntax Patterns", "markdown": "## 📚 Concept Breakdown & Syntax Patterns\n..." },
+    { "title": "Lab 01 Tasks Checklist & Hints", "markdown": "## 📝 Lab 01 Tasks Checklist & Hints\n..." }
+  ],
+  "markdown": "Complete guide content is kept in src/content/labs/lab_01_revision_of_javascript_reference_guide.md and imported at build time."
+}

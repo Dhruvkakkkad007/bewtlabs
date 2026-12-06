@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parsed lab guide",
+  "type": "object",
+  "required": ["id", "number", "title", "summary", "objectives", "concepts", "steps", "snippets", "commands", "expectedOutput", "troubleshooting", "sections", "markdown"],
+  "properties": {
+    "id": { "type": "string", "description": "Markdown filename without its extension." },
+    "number": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "objectives": { "type": "array", "items": { "type": "string" } },
+    "concepts": { "type": "array", "items": { "$ref": "#/$defs/concept" } },
+    "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } },
+    "snippets": { "type": "array", "items": { "$ref": "#/$defs/codeBlock" } },
+    "commands": { "type": "array", "items": { "$ref": "#/$defs/codeBlock" } },
+    "expectedOutput": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "troubleshooting": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "markdown": { "type": "string", "description": "Complete source guide, retained for the full-reference view." }
+  },
+  "$defs": {
+    "concept": {
+      "type": "object",
+      "required": ["id", "title", "description", "markdown"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "markdown": { "type": "string" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["id", "text"],
+      "properties": { "id": { "type": "string" }, "text": { "type": "string" } }
+    },
+    "codeBlock": {
+      "type": "object",
+      "required": ["id", "label", "code"],
+      "properties": {
+        "id": { "type": "string" },
+        "language": { "type": "string" },
+        "label": { "type": "string" },
+        "code": { "type": "string" }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["title", "markdown"],
+      "properties": { "title": { "type": "string" }, "markdown": { "type": "string" } }
+    }
+  }
+}
