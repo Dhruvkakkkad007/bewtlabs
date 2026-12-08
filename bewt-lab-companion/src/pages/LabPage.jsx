@@ -33,6 +33,7 @@ export default function LabPage() {
     sectionLink('objectives', 'Objectives', lab.objectives.length),
     sectionLink('concepts', 'Key concepts', lab.concepts.length),
     sectionLink('steps', 'Instructions', lab.steps.length),
+    sectionLink('task-checklist', 'Lab tasks & hints', lab.taskSections.length),
     sectionLink('snippets', 'Code snippets', lab.snippets.length),
     sectionLink('commands', 'Commands', lab.commands.length),
     sectionLink('expected-output', 'Expected output', lab.expectedOutput.length),
@@ -67,6 +68,10 @@ export default function LabPage() {
               const checked = progress.stepIsDone(step.id);
               return <li key={step.id}><label className={`flex cursor-pointer gap-3 rounded-xl px-3 py-3 transition hover:bg-slate-50 dark:hover:bg-slate-800/60 ${checked ? 'text-slate-400' : 'text-slate-600 dark:text-slate-300'}`}><input type="checkbox" checked={checked} onChange={() => toggleStep(lab.id, step.id)} className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#4f7569]" /><span className="flex-1 text-sm leading-6"><span className="mr-2 font-mono text-[11px] text-moss dark:text-lime">{String(index + 1).padStart(2, '0')}</span><span className={checked ? 'line-through' : ''}>{step.text}</span></span></label></li>;
             })}</ol> : <p className="text-sm text-slate-500 dark:text-slate-400">The guide does not include a separate task checklist. Use the full guide below to follow its exercise.</p>}
+          </Accordion>
+
+          <Accordion id="task-checklist" title="Lab tasks checklist & hints" eyebrow="From the supplied guide" count={lab.taskSections.length}>
+            {lab.taskSections.length ? lab.taskSections.map((section, index) => <MarkdownContent key={`${section.title}-${index}`}>{section.markdown}</MarkdownContent>) : <p className="text-sm text-slate-500 dark:text-slate-400">The supplied guide has no separate task checklist or exercise section.</p>}
           </Accordion>
 
           <Accordion id="snippets" title="Code snippets" eyebrow="Copy and adapt" count={lab.snippets.length}>

@@ -172,6 +172,7 @@ export function parseLab(id, markdown) {
     objectives: objectiveSection ? extractListItems(objectiveSection.markdown) : [],
     concepts,
     steps: taskSections.flatMap((section) => extractListItems(section.markdown)).map((text, index) => ({ id: `${id}-step-${index}`, text })),
+    taskSections,
     snippets,
     commands,
     expectedOutput,

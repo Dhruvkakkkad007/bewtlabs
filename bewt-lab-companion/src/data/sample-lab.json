@@ -20,6 +20,9 @@
     { "id": "lab_01_revision_of_javascript_reference_guide-step-0", "text": "Display \"Hello World\" using console.log(), document.write(), and alert()." },
     { "id": "lab_01_revision_of_javascript_reference_guide-step-1", "text": "Demonstrate internal (document.write(\"Internal Script\")) and external JS (change font color)." }
   ],
+  "taskSections": [
+    { "title": "Lab 01 Tasks Checklist & Hints", "markdown": "The original task table with practical tasks and their implementation hints." }
+  ],
   "snippets": [
     {
       "id": "block-1",

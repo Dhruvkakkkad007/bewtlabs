@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Parsed lab guide",
   "type": "object",
-  "required": ["id", "number", "title", "summary", "objectives", "concepts", "steps", "snippets", "commands", "expectedOutput", "troubleshooting", "sections", "markdown"],
+  "required": ["id", "number", "title", "summary", "objectives", "concepts", "steps", "taskSections", "snippets", "commands", "expectedOutput", "troubleshooting", "sections", "markdown"],
   "properties": {
     "id": { "type": "string", "description": "Markdown filename without its extension." },
     "number": { "type": "integer", "minimum": 1 },
@@ -11,6 +11,7 @@
     "objectives": { "type": "array", "items": { "type": "string" } },
     "concepts": { "type": "array", "items": { "$ref": "#/$defs/concept" } },
     "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } },
+    "taskSections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
     "snippets": { "type": "array", "items": { "$ref": "#/$defs/codeBlock" } },
     "commands": { "type": "array", "items": { "$ref": "#/$defs/codeBlock" } },
     "expectedOutput": { "type": "array", "items": { "$ref": "#/$defs/section" } },

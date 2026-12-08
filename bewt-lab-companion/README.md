@@ -56,6 +56,7 @@ The application imports every `src/content/labs/*.md` file with Vite's raw Markd
   "objectives": ["Display output across different browser targets."],
   "concepts": [{ "id": "concept-1", "title": "Output Methods in JavaScript", "description": "Different output methods serve different audiences." }],
   "steps": [{ "id": "lab_01-step-0", "text": "Display Hello World using console.log(), document.write(), and alert()." }],
+  "taskSections": [{ "title": "Lab 01 Tasks Checklist & Hints", "markdown": "Original checklist table and hints…" }],
   "snippets": [{ "id": "block-1", "language": "javascript", "label": "Output Methods", "code": "console.log('Hello');" }],
   "commands": [],
   "expectedOutput": [],
