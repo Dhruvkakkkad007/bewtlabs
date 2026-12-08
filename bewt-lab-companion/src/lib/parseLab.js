@@ -150,7 +150,8 @@ export function parseLab(id, markdown) {
     .trim();
   const sections = extractSections(markdown);
   const objectiveSection = sections.find((section) => /objectives?/i.test(section.title));
-  const taskSections = sections.filter((section) => /task|checklist|laboratory exercises/i.test(section.title) && !/self-check|assessment/i.test(section.title));
+  const taskSections = sections.filter((section) => /task|checklist|laboratory exercises|lab exercises|practical exercises/i.test(section.title) && !/self-check|assessment|viva/i.test(section.title));
+  const selfCheckSections = sections.filter((section) => /self-check|end-of-lab assessment|viva/i.test(section.title));
   const conceptSection = sections.find((section) => /concept breakdown|syntax reference|syntax patterns/i.test(section.title));
   const concepts = conceptSection ? extractConcepts(conceptSection) : [];
   const codeBlocks = extractCodeBlocks(markdown);
@@ -161,6 +162,11 @@ export function parseLab(id, markdown) {
   const categorized = (pattern) => sections.filter((section) => pattern.test(section.title));
   const expectedOutput = categorized(/expected output|sample output|output examples?/i);
   const troubleshooting = categorized(/common errors?|troubleshooting|common pitfalls|technical notes/i);
+  const separatedTitles = new Set([...taskSections, ...selfCheckSections].map((section) => section.title));
+  const firstSectionIndex = markdown.search(/^##\s+/m);
+  const preamble = firstSectionIndex < 0 ? markdown : markdown.slice(0, firstSectionIndex);
+  const additionalSections = sections.filter((section) => !separatedTitles.has(section.title));
+  const referenceMarkdown = [preamble, ...additionalSections.map((section) => section.markdown)].filter((part) => part.trim()).join('\n\n');
   const shellLanguages = new Set(['bash', 'sh', 'shell', 'terminal', 'console', 'powershell', 'ps1', 'bat', 'cmd']);
   const snippets = codeBlocks.filter((block) => block.language && !shellLanguages.has(block.language) && !['text', 'txt', 'plain', 'plaintext', 'mermaid'].includes(block.language));
 
@@ -173,11 +179,13 @@ export function parseLab(id, markdown) {
     concepts,
     steps: taskSections.flatMap((section) => extractListItems(section.markdown)).map((text, index) => ({ id: `${id}-step-${index}`, text })),
     taskSections,
+    selfCheckSections,
     snippets,
     commands,
     expectedOutput,
     troubleshooting,
     sections,
     markdown,
+    referenceMarkdown,
   };
 }

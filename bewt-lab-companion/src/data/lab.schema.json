@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Parsed lab guide",
   "type": "object",
-  "required": ["id", "number", "title", "summary", "objectives", "concepts", "steps", "taskSections", "snippets", "commands", "expectedOutput", "troubleshooting", "sections", "markdown"],
+  "required": ["id", "number", "title", "summary", "objectives", "concepts", "steps", "taskSections", "selfCheckSections", "snippets", "commands", "expectedOutput", "troubleshooting", "sections", "markdown", "referenceMarkdown"],
   "properties": {
     "id": { "type": "string", "description": "Markdown filename without its extension." },
     "number": { "type": "integer", "minimum": 1 },
@@ -12,12 +12,14 @@
     "concepts": { "type": "array", "items": { "$ref": "#/$defs/concept" } },
     "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } },
     "taskSections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "selfCheckSections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
     "snippets": { "type": "array", "items": { "$ref": "#/$defs/codeBlock" } },
     "commands": { "type": "array", "items": { "$ref": "#/$defs/codeBlock" } },
     "expectedOutput": { "type": "array", "items": { "$ref": "#/$defs/section" } },
     "troubleshooting": { "type": "array", "items": { "$ref": "#/$defs/section" } },
     "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
-    "markdown": { "type": "string", "description": "Complete source guide, retained for the full-reference view." }
+    "markdown": { "type": "string", "description": "Complete source guide retained as source data." },
+    "referenceMarkdown": { "type": "string", "description": "Additional guide sections after standalone checklists and self-check questions are separated." }
   },
   "$defs": {
     "concept": {

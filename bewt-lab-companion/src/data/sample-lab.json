@@ -23,6 +23,9 @@
   "taskSections": [
     { "title": "Lab 01 Tasks Checklist & Hints", "markdown": "The original task table with practical tasks and their implementation hints." }
   ],
+  "selfCheckSections": [
+    { "title": "Self-Check Questions (Before Viva)", "markdown": "The original numbered self-check questions from the guide." }
+  ],
   "snippets": [
     {
       "id": "block-1",
@@ -39,5 +42,6 @@
     { "title": "Concept Breakdown & Syntax Patterns", "markdown": "## 📚 Concept Breakdown & Syntax Patterns\n..." },
     { "title": "Lab 01 Tasks Checklist & Hints", "markdown": "## 📝 Lab 01 Tasks Checklist & Hints\n..." }
   ],
-  "markdown": "Complete guide content is kept in src/content/labs/lab_01_revision_of_javascript_reference_guide.md and imported at build time."
+  "markdown": "Complete guide content is kept in src/content/labs/lab_01_revision_of_javascript_reference_guide.md and imported at build time.",
+  "referenceMarkdown": "The remaining guide sections after the task checklist and self-check questions are displayed separately."
 }

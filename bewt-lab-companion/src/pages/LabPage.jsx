@@ -28,18 +28,19 @@ export default function LabPage() {
   const progress = getLabProgress(lab);
   const previous = labs.find((item) => item.number === lab.number - 1);
   const next = labs.find((item) => item.number === lab.number + 1);
-  const otherSections = lab.sections.filter((section) => !/objectives?|concept breakdown|syntax reference|syntax patterns|task|checklist|laboratory exercises|expected output|sample output|common errors?|troubleshooting|common pitfalls|technical notes/i.test(section.title));
+  const otherSections = lab.sections.filter((section) => !/objectives?|concept breakdown|syntax reference|syntax patterns|task|checklist|laboratory exercises|lab exercises|practical exercises|self-check|end-of-lab assessment|viva|expected output|sample output|common errors?|troubleshooting|common pitfalls|technical notes/i.test(section.title));
   const toc = [
     sectionLink('objectives', 'Objectives', lab.objectives.length),
     sectionLink('concepts', 'Key concepts', lab.concepts.length),
     sectionLink('steps', 'Instructions', lab.steps.length),
     sectionLink('task-checklist', 'Lab tasks & hints', lab.taskSections.length),
+    sectionLink('self-check', 'Self-check / viva', lab.selfCheckSections.length),
     sectionLink('snippets', 'Code snippets', lab.snippets.length),
     sectionLink('commands', 'Commands', lab.commands.length),
     sectionLink('expected-output', 'Expected output', lab.expectedOutput.length),
     sectionLink('troubleshooting', 'Troubleshooting', lab.troubleshooting.length),
     sectionLink('notes', 'Notes & references', otherSections.length),
-    sectionLink('full-guide', 'Full guide', null),
+    sectionLink('additional-guide', 'Additional material', null),
   ];
 
   return (
@@ -74,6 +75,10 @@ export default function LabPage() {
             {lab.taskSections.length ? lab.taskSections.map((section, index) => <MarkdownContent key={`${section.title}-${index}`}>{section.markdown}</MarkdownContent>) : <p className="text-sm text-slate-500 dark:text-slate-400">The supplied guide has no separate task checklist or exercise section.</p>}
           </Accordion>
 
+          <Accordion id="self-check" title="Self-check questions & viva" eyebrow="Review before you finish" count={lab.selfCheckSections.length}>
+            {lab.selfCheckSections.length ? lab.selfCheckSections.map((section, index) => <MarkdownContent key={`${section.title}-${index}`}>{section.markdown}</MarkdownContent>) : <p className="text-sm text-slate-500 dark:text-slate-400">The supplied guide has no separate self-check or viva question section.</p>}
+          </Accordion>
+
           <Accordion id="snippets" title="Code snippets" eyebrow="Copy and adapt" count={lab.snippets.length}>
             {lab.snippets.length ? lab.snippets.map((block) => <CodeBlock key={block.id} code={block.code} language={block.language} label={block.label} />) : <p className="text-sm text-slate-500 dark:text-slate-400">No fenced code examples were detected in this guide.</p>}
           </Accordion>
@@ -94,8 +99,8 @@ export default function LabPage() {
             {otherSections.length ? <div className="divide-y divide-slate-100 dark:divide-slate-800">{otherSections.map((section) => <details key={section.title} className="group py-3"><summary className="cursor-pointer list-none text-sm font-semibold [&::-webkit-details-marker]:hidden">{section.title}<Icon name="chevron" className="ml-2 inline-block text-slate-400 transition-transform group-open:rotate-180" size={15} /></summary><MarkdownContent>{section.markdown}</MarkdownContent></details>)}</div> : <p className="text-sm text-slate-500 dark:text-slate-400">The guide has no additional top-level notes or reference sections.</p>}
           </Accordion>
 
-          <Accordion id="full-guide" title="Full original lab guide" eyebrow="Complete supplied content">
-            <MarkdownContent>{lab.markdown}</MarkdownContent>
+          <Accordion id="additional-guide" title="Additional guide material" eyebrow="Other sections from the supplied README">
+            <MarkdownContent>{lab.referenceMarkdown}</MarkdownContent>
           </Accordion>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
